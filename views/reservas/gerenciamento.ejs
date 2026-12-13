@@ -1,0 +1,53 @@
+<%- include('../partials/cabecalho') %>
+<h1 class="h3 mb-4"><%= titulo %></h1>
+<% const cores = { PENDENTE: 'warning', CONFIRMADA: 'success', CANCELADA: 'danger' }; %>
+<% const icones = { PENDENTE: 'bi-hourglass-split', CONFIRMADA: 'bi-check-lg', CANCELADA: 'bi-x-lg' }; %>
+
+<% if (itens.length === 0) { %>
+  <div class="alert alert-info"><i class="bi bi-info-circle me-2"></i>Não há reservas cadastradas.</div>
+<% } %>
+
+<% itens.forEach(({ reserva, participante, espaco, nomeEquipamento }) => { %>
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+      <h2 class="h5 mb-0"><%= nomeEquipamento %></h2>
+      <span class="badge text-bg-<%= cores[reserva.status] %>"><%= reserva.status %></span>
+    </div>
+    <div class="card-body">
+      <div class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><strong>Participante:</strong> <%= participante.nome %></div>
+        <div class="col"><strong>Espaço:</strong> <%= espaco.nome %></div>
+        <div class="col"><strong>Data de uso:</strong> <%= formatar.data(reserva.data_uso) %></div>
+        <div class="col"><strong>Período:</strong> <%= formatar.periodo(reserva.periodo) %></div>
+        <div class="col"><strong>Quantidade:</strong> <%= reserva.quantidade %></div>
+        <div class="col"><strong>Criada em:</strong> <%= formatar.dataHora(reserva.criada_em) %></div>
+        <div class="col"><strong>Atualizada em:</strong> <%= formatar.dataHora(reserva.atualizada_em) %></div>
+      </div>
+    </div>
+    <div class="card-footer bg-white">
+      <form method="post" action="/reservas/<%= reserva.id %>/status" class="d-flex flex-wrap gap-2">
+        <% listaStatus.forEach((status) => { %>
+          <button type="submit" name="status" value="<%= status %>" class="btn btn-sm btn-outline-<%= cores[status] === 'warning' ? 'secondary' : cores[status] %>">
+            <i class="bi <%= icones[status] %> me-1"></i><%= status %>
+          </button>
+        <% }) %>
+      </form>
+    </div>
+  </div>
+<% }) %>
+
+<h2 class="h4 mt-4">Reservas por espaço</h2>
+<% if (reservasPorEspaco.length === 0) { %>
+  <p class="text-body-secondary">Não há espaços cadastrados.</p>
+<% } else { %>
+  <ul class="list-group shadow-sm mb-4">
+    <% reservasPorEspaco.forEach((item) => { %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <%= item.nome %> <span class="badge text-bg-primary rounded-pill"><%= item.total %></span>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include('../partials/voltar') %>
+<%- include('../partials/rodape') %>

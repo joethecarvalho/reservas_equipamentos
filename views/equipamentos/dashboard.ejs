@@ -1,0 +1,34 @@
+<%- include('../partials/cabecalho') %>
+<h1 class="h3 mb-4"><%= titulo %></h1>
+
+<% const cartao = (rotulo, valor, icone, cor) => `
+  <div class="col">
+    <div class="card h-100 shadow-sm text-center border-${cor}">
+      <div class="card-body">
+        <i class="bi ${icone} fs-2 text-${cor}"></i>
+        <p class="display-6 mb-1">${Number(valor)}</p>
+        <p class="card-text text-body-secondary">${rotulo}</p>
+      </div>
+    </div>
+  </div>`; %>
+
+<div class="row row-cols-1 g-3 mb-4">
+  <%- cartao('Total de equipamentos', total, 'bi-boxes', 'primary') %>
+</div>
+
+<h2 class="h5">Disponibilidade</h2>
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+  <%- cartao('Indisponíveis (0)', indisponiveis, 'bi-x-circle', 'danger') %>
+  <%- cartao('Baixa disponibilidade (1 a 2)', baixa, 'bi-exclamation-triangle', 'warning') %>
+  <%- cartao('3 ou mais', normal, 'bi-check-circle', 'success') %>
+</div>
+
+<h2 class="h5">Categorias</h2>
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+  <%- cartao('AUDIO', audio, 'bi-speaker', 'secondary') %>
+  <%- cartao('VIDEO', video, 'bi-camera-video', 'secondary') %>
+  <%- cartao('INFORMATICA', informatica, 'bi-pc-display', 'secondary') %>
+</div>
+
+<%- include('../partials/voltar') %>
+<%- include('../partials/rodape') %>

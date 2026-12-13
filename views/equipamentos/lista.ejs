@@ -1,0 +1,30 @@
+<%- include('../partials/cabecalho') %>
+<h1 class="h3 mb-4"><%= titulo %></h1>
+
+<% if (equipamentos.length === 0) { %>
+  <div class="alert alert-info">
+    <i class="bi bi-info-circle me-2"></i>
+    <%= termo ? 'Nenhum equipamento encontrado para a pesquisa.' : 'Nenhum equipamento cadastrado.' %>
+  </div>
+<% } else { %>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
+    <% equipamentos.forEach((equipamento) => { %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title h5"> <strong><%= equipamento.nome %></strong></h2>
+            <p class="card-text mb-2">Categoria: <span class="badge text-bg-secondary"><%= equipamento.categoria %></span></p>
+            <p class="card-text">Quantidade disponível: <strong><%= equipamento.quantidade_disponivel %></strong></p>
+          </div>
+          <div class="card-footer bg-white d-flex justify-content-end gap-2">
+            <a href="/equipamentos/<%= equipamento._id %>" class="btn btn-outline-primary btn-sm"><i class="bi bi-info-circle"></i>Detalhes</a>
+            <a href="/reservas/nova/<%= equipamento._id %>" class="btn btn-success btn-sm"><i class="bi bi-calendar-plus me-1"></i>Reservar</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<% if (termo) { %><%- include('../partials/voltar') %><% } %>
+<%- include('../partials/rodape') %>

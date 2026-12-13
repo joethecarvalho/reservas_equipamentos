@@ -1,0 +1,15 @@
+<%- include('../partials/cabecalho') %>
+<div class="alert alert-success"><i class="bi bi-check-circle me-2"></i>Reserva registrada com sucesso.</div>
+<div class="card shadow-sm mb-3">
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item"><strong>Participante:</strong> <%= participante.nome %></li>
+    <li class="list-group-item"><strong>Equipamento:</strong> <%= nomeEquipamento %></li>
+    <li class="list-group-item"><strong>Espaço:</strong> <%= espaco.nome %></li>
+    <li class="list-group-item"><strong>Data de uso:</strong> <%= formatar.data(reserva.data_uso) %></li>
+    <li class="list-group-item"><strong>Período:</strong> <%= formatar.periodo(reserva.periodo) %></li>
+    <li class="list-group-item"><strong>Quantidade:</strong> <%= reserva.quantidade %></li>
+    <li class="list-group-item"><strong>Status:</strong> <%= reserva.status %></li>
+  </ul>
+</div>
+<%- include('../partials/voltar') %>
+<%- include('../partials/rodape') %>

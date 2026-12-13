@@ -1,0 +1,14 @@
+<%- include('../partials/cabecalho') %>
+<h1 class="h3 mb-4">Alterar quantidade: <%= equipamento.nome %></h1>
+<% if (erro) { %><div class="alert alert-danger"><%= erro %></div><% } %>
+<form method="post" action="/equipamentos/<%= equipamento._id %>/quantidade" class="card card-body shadow-sm col-md-6">
+  <div class="mb-3">
+    <label for="quantidade_disponivel" class="form-label">Quantidade disponível</label>
+    <input type="number" class="form-control" id="quantidade_disponivel" name="quantidade_disponivel" min="0" step="1" value="<%= equipamento.quantidade_disponivel %>" required>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Salvar</button>
+    <a href="/equipamentos/<%= equipamento._id %>" class="btn btn-outline-secondary">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/rodape') %>

@@ -1,0 +1,52 @@
+<%- include('../partials/cabecalho') %>
+<h1 class="h3 mb-3">Reservar equipamento</h1>
+<div class="card card-body shadow-sm mb-3">
+  <h2 class="h5"><%= equipamento.nome %></h2>
+  <p class="mb-1"><strong>Categoria:</strong> <%= equipamento.categoria %></p>
+  <p class="mb-0"><strong>Quantidade disponível:</strong> <%= equipamento.quantidade_disponivel %></p>
+</div>
+
+<% if (erro) { %><div class="alert alert-danger"><%= erro %></div><% } %>
+
+<% if (equipamento.quantidade_disponivel === 0) { %>
+  <div class="alert alert-warning"><i class="bi bi-x-circle me-2"></i>Equipamento indisponível para reserva.</div>
+<% } else if (espacos.length === 0) { %>
+  <div class="alert alert-warning">Não há espaços cadastrados. Execute o povoamento.</div>
+<% } else { %>
+  <form method="post" action="/reservas/nova/<%= equipamento._id %>" class="card card-body shadow-sm mb-3">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="data_uso" class="form-label">Data de uso</label>
+        <input type="date" class="form-control" id="data_uso" name="data_uso" value="<%= valores.data_uso || '' %>" required>
+      </div>
+      <div class="col-md-6">
+        <label for="periodo" class="form-label">Período</label>
+        <select class="form-select" id="periodo" name="periodo" required>
+          <option value="">Selecione</option>
+          <% periodos.forEach((p) => { %>
+            <option value="<%= p %>" <%= valores.periodo === p ? 'selected' : '' %>><%= formatar.periodo(p) %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label for="quantidade" class="form-label">Quantidade</label>
+        <input type="number" class="form-control" id="quantidade" name="quantidade" min="1" max="<%= equipamento.quantidade_disponivel %>" step="1" value="<%= valores.quantidade || 1 %>" required>
+      </div>
+      <div class="col-md-6">
+        <label for="espaco_id" class="form-label">Espaço</label>
+        <select class="form-select" id="espaco_id" name="espaco_id" required>
+          <option value="">Selecione</option>
+          <% espacos.forEach((espaco) => { %>
+            <option value="<%= espaco.id %>" <%= valores.espaco_id == espaco.id ? 'selected' : '' %>><%= espaco.nome %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Confirmar reserva</button>
+      </div>
+    </div>
+  </form>
+<% } %>
+
+<%- include('../partials/voltar') %>
+<%- include('../partials/rodape') %>

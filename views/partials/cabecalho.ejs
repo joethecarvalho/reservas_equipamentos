@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %> - Centro de Atividades</title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/bootstrap-icons/bootstrap-icons.min.css">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="/"><i class="bi bi-box-seam me-2"></i>Centro de Atividades</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link text-nowrap" href="/"><i class="bi bi-house me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="/povoamento"><i class="bi bi-database-add me-1"></i>Povoamento inicial</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="/dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="/reservas"><i class="bi bi-calendar-check me-1"></i>Reservas</a></li>
+        </ul>
+        <form class="d-flex" role="search" action="/pesquisa" method="get">
+          <input class="form-control me-2" type="search" name="termo" value="<%= termo %>" placeholder="Nome do equipamento" aria-label="Nome do equipamento">
+          <button class="btn btn-outline-light" type="submit" aria-label="Pesquisar"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <main class="container mb-5">
